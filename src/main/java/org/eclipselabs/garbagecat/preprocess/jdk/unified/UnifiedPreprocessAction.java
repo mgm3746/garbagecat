@@ -383,14 +383,17 @@ public class UnifiedPreprocessAction implements PreprocessAction {
      * [2.218s][info][gc,start ] GC(34) Pause Init Update Refs
      * 
      * [2.223s][info][gc,start ] GC(34) Pause Final Update Refs
+     * 
+     * [0.157s][info][gc,start ] GC(0) Pause Init Mark (Young)
      */
     private static final String REGEX_RETAIN_BEGINNING_SHENANDOAH = "^(" + UnifiedRegEx.DECORATOR
-            + ")( Pause (Degenerated GC|Final (Evac|Mark|Roots|Update Refs)|Full|Init (Mark|Update Refs))( \\(("
-            + GcTrigger.SHENANDOAH_EVACUATION.getRegex() + "|" + GcTrigger.SHENANDOAH_MARK.getRegex() + "|"
-            + GcTrigger.SHENANDOAH_OUTSIDE_OF_CYCLE.getRegex() + "|" + GcTrigger.SHENANDOAH_PROCESS_WEAKREFS.getRegex()
-            + "|" + GcTrigger.SHENANDOAH_UNLOAD_CLASSES.getRegex() + "|" + GcTrigger.SHENANDOAH_UPDATE_REFS.getRegex()
-            + ")\\))?( \\((" + GcTrigger.SHENANDOAH_PROCESS_WEAKREFS.getRegex() + "|"
-            + GcTrigger.SHENANDOAH_UNLOAD_CLASSES.getRegex() + ")\\))?)$";
+            + ")( Pause (Degenerated GC|Final (Evac|Mark|Roots|Update Refs)|Full|Init (Mark|Update Refs))"
+            + "( \\(Young\\))?( \\((" + GcTrigger.SHENANDOAH_EVACUATION.getRegex() + "|"
+            + GcTrigger.SHENANDOAH_MARK.getRegex() + "|" + GcTrigger.SHENANDOAH_OUTSIDE_OF_CYCLE.getRegex() + "|"
+            + GcTrigger.SHENANDOAH_PROCESS_WEAKREFS.getRegex() + "|" + GcTrigger.SHENANDOAH_UNLOAD_CLASSES.getRegex()
+            + "|" + GcTrigger.SHENANDOAH_UPDATE_REFS.getRegex() + ")\\))?( \\(("
+            + GcTrigger.SHENANDOAH_PROCESS_WEAKREFS.getRegex() + "|" + GcTrigger.SHENANDOAH_UNLOAD_CLASSES.getRegex()
+            + ")\\))?)$";
 
     private static final Pattern REGEX_RETAIN_BEGINNING_SHENANDOAH_PATTERN = Pattern
             .compile(REGEX_RETAIN_BEGINNING_SHENANDOAH);
@@ -682,15 +685,18 @@ public class UnifiedPreprocessAction implements PreprocessAction {
      * [2.218s][info][gc ] GC(34) Pause Init Update Refs 0.016ms
      * 
      * [2.223s][info][gc ] GC(34) Pause Final Update Refs 0.041ms
+     * 
+     * [0.157s][info][gc ] GC(0) Pause Init Mark (Young) 0.028ms
      */
     private static final String REGEX_RETAIN_MIDDLE_SHENANDOAH_DATA = "^(" + UnifiedRegEx.DECORATOR
-            + ")( Pause (Degenerated GC|Final (Evac|Mark|Roots|Update Refs)|Full|Init (Mark|Update Refs))( \\(("
-            + GcTrigger.SHENANDOAH_EVACUATION.getRegex() + "|" + GcTrigger.SHENANDOAH_MARK.getRegex() + "|"
-            + GcTrigger.SHENANDOAH_OUTSIDE_OF_CYCLE.getRegex() + "|" + GcTrigger.SHENANDOAH_PROCESS_WEAKREFS.getRegex()
-            + "|" + GcTrigger.SHENANDOAH_UNLOAD_CLASSES.getRegex() + "|" + GcTrigger.SHENANDOAH_UPDATE_REFS.getRegex()
-            + ")\\))?( \\((" + GcTrigger.SHENANDOAH_PROCESS_WEAKREFS.getRegex() + "|"
-            + GcTrigger.SHENANDOAH_UNLOAD_CLASSES.getRegex() + ")\\))?)((( " + JdkRegEx.SIZE + "->" + JdkRegEx.SIZE
-            + "\\(" + JdkRegEx.SIZE + "\\)))? " + JdkRegEx.DURATION_MS + ")$";
+            + ")( Pause (Degenerated GC|Final (Evac|Mark|Roots|Update Refs)|Full|Init (Mark|Update Refs))"
+            + "( \\(Young\\))?( \\((" + GcTrigger.SHENANDOAH_EVACUATION.getRegex() + "|"
+            + GcTrigger.SHENANDOAH_MARK.getRegex() + "|" + GcTrigger.SHENANDOAH_OUTSIDE_OF_CYCLE.getRegex() + "|"
+            + GcTrigger.SHENANDOAH_PROCESS_WEAKREFS.getRegex() + "|" + GcTrigger.SHENANDOAH_UNLOAD_CLASSES.getRegex()
+            + "|" + GcTrigger.SHENANDOAH_UPDATE_REFS.getRegex() + ")\\))?( \\(("
+            + GcTrigger.SHENANDOAH_PROCESS_WEAKREFS.getRegex() + "|" + GcTrigger.SHENANDOAH_UNLOAD_CLASSES.getRegex()
+            + ")\\))?)((( " + JdkRegEx.SIZE + "->" + JdkRegEx.SIZE + "\\(" + JdkRegEx.SIZE + "\\)))? "
+            + JdkRegEx.DURATION_MS + ")$";
 
     private static final Pattern REGEX_RETAIN_MIDDLE_SHENANDOAH_DATA_PATTERN = Pattern
             .compile(REGEX_RETAIN_MIDDLE_SHENANDOAH_DATA);
@@ -1144,16 +1150,18 @@ public class UnifiedPreprocessAction implements PreprocessAction {
                     + " Concurrent (class unloading|cleanup|cleanup \\(unload classes\\)|evacuation|"
                     + "Init Update Refs \\(unload classes\\)|marking \\(process weakrefs\\) \\(unload classes\\)|"
                     + "marking roots|marking \\(unload classes\\)|reset|reset \\(unload classes\\)|"
-                    + "reset after collect \\(unload classes\\)|strong roots|thread roots|uncommit|update references|"
-                    + "update thread roots|weak references|weak references \\(unload classes\\)|weak roots|"
-                    + "weak roots \\(unload classes\\))$",
+                    + "reset after collect \\(unload classes\\)|reset \\(Young\\)|strong roots|thread roots|uncommit|"
+                    + "update references|update thread roots|weak references|weak references \\(unload classes\\)|"
+                    + "weak roots|weak roots \\(unload classes\\))$",
             // Headings with a semicolon
             "^" + UnifiedRegEx.DECORATOR
                     + " (At end of GC|Bad progress for (external|internal) fragmentation|Cancelling GC|"
                     + "Collectable Garbage|Discovered  references|Encountered references|Enqueued    references|"
                     + "Evacuation Reserve|Free headroom|"
                     + "Good progress for (external fragmentation|free space|used space)|Immediate Garbage|"
-                    + "Reference processing): .*$",
+                    + "Reference processing|Trigger \\(Young\\)): .*$",
+            // Shenandoah other
+            "^" + UnifiedRegEx.DECORATOR + " Start GC cycle \\(Young\\)$",
             // Misc
             "^" + UnifiedRegEx.DECORATOR + " At start of update refs, moving " + JdkRegEx.SIZE
                     + " to Mutator free set from Collector Reserve \\(" + JdkRegEx.SIZE
@@ -1173,8 +1181,8 @@ public class UnifiedPreprocessAction implements PreprocessAction {
             //
             "^" + UnifiedRegEx.DECORATOR
                     + " Using \\d{1,} of \\d{1,} workers for [Cc]oncurrent (evacuation|marking|marking roots|"
-                    + "reference update|preclean|reset|reset \\(unload classes\\)|strong root|thread roots|"
-                    + "weak references|weak root)$",
+                    + "reference update|preclean|reset|reset \\(unload classes\\)|reset \\(Young\\)|strong root|"
+                    + "thread roots|weak references|weak root)$",
             // ***** Z *****
             "^" + UnifiedRegEx.DECORATOR
                     + " (Garbage|Major|Minor) Collection \\((Allocation (Rate|Stall)|CodeCache GC Threshold|"
@@ -1705,7 +1713,7 @@ public class UnifiedPreprocessAction implements PreprocessAction {
                     context.add(TOKEN_BEGINNING_OF_UNIFIED_SHENANDOAH);
                 } else {
                     // Middle logging
-                    this.logEntry = matcher.group(UnifiedRegEx.DECORATOR_SIZE + 10);
+                    this.logEntry = matcher.group(UnifiedRegEx.DECORATOR_SIZE + 11);
                     context.remove(PreprocessAction.NEWLINE);
                 }
             }

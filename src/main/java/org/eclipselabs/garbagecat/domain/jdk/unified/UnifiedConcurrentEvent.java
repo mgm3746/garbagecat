@@ -225,9 +225,9 @@ public class UnifiedConcurrentEvent extends UnknownCollector
             + "Preclean SoftReferences|precleaning|Process Non-Strong|Process Non-Strong References|"
             + "Rebuild Remembered Sets|Rebuild Remembered Sets and Scrub Regions|References Enqueue|References Process|"
             + "Relocate|Relocate Remset FP|Remap Roots|[Rr]eset|reset \\(unload classes\\)|"
-            + "reset after collect \\(unload classes\\)|Reset Relocation Set|Scan Root Regions|Select Relocation Set|"
-            + "String Deduplication.*|strong roots|Sweep|thread roots|uncommit|Undo Cycle|update references|"
-            + "update thread roots|weak references|weak references \\(unload classes\\)|weak roots|"
+            + "reset after collect \\(unload classes\\)|Reset Relocation Set|reset \\(Young\\)|Scan Root Regions|"
+            + "Select Relocation Set|String Deduplication.*|strong roots|Sweep|thread roots|uncommit|Undo Cycle|"
+            + "update references|update thread roots|weak references|weak references \\(unload classes\\)|weak roots|"
             + "weak roots \\(unload classes\\))|" + "Trigger cleanups)( \\(" + JdkRegEx.TIMESTAMP + "s(, "
             + JdkRegEx.TIMESTAMP + "s)?\\))?( " + JdkRegEx.SIZE + "->" + JdkRegEx.SIZE + "\\(" + JdkRegEx.SIZE
             + "\\))?( " + JdkRegEx.DURATION_MS + ")?" + TimesData.REGEX_JDK9 + "?( Metaspace: " + JdkRegEx.SIZE + "\\("

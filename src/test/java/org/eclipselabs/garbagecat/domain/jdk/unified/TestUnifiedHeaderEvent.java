@@ -161,6 +161,18 @@ class TestUnifiedHeaderEvent {
     }
 
     @Test
+    void testClearingAllSoftReferences() {
+        UnifiedHeaderEvent priorLogEvent = new UnifiedHeaderEvent("");
+        String logLine = "[0.003s][info][gc,ref ] Clearing All SoftReferences";
+        assertEquals(JdkUtil.EventType.UNIFIED_HEADER,
+                JdkUtil.identifyEventType(logLine, priorLogEvent, CollectorFamily.UNKNOWN),
+                JdkUtil.EventType.UNIFIED_HEADER + " not identified.");
+        assertNotEquals(JdkUtil.EventType.GC_INFO,
+                JdkUtil.identifyEventType(logLine, priorLogEvent, CollectorFamily.UNKNOWN),
+                JdkUtil.EventType.GC_INFO + " not identified.");
+    }
+    
+    @Test
     void testCompressedClassSpaceMappedAt() {
         UnifiedHeaderEvent priorLogEvent = new UnifiedHeaderEvent("");
         String logLine = "[0.013s][info][gc,metaspace] Compressed class space mapped at: "
@@ -172,7 +184,7 @@ class TestUnifiedHeaderEvent {
                 JdkUtil.identifyEventType(logLine, priorLogEvent, CollectorFamily.UNKNOWN),
                 JdkUtil.EventType.GC_INFO + " not identified.");
     }
-
+    
     @Test
     void testCompressedOops() {
         UnifiedHeaderEvent priorLogEvent = new UnifiedHeaderEvent("");
@@ -964,6 +976,18 @@ class TestUnifiedHeaderEvent {
     }
 
     @Test
+    void testOldHeuristics() {
+        UnifiedHeaderEvent priorLogEvent = new UnifiedHeaderEvent("");
+        String logLine = "[0.004s][info][gc,init] Old Heuristics: Old";
+        assertEquals(JdkUtil.EventType.UNIFIED_HEADER,
+                JdkUtil.identifyEventType(logLine, priorLogEvent, CollectorFamily.UNKNOWN),
+                JdkUtil.EventType.UNIFIED_HEADER + " not identified.");
+        assertNotEquals(JdkUtil.EventType.GC_INFO,
+                JdkUtil.identifyEventType(logLine, priorLogEvent, CollectorFamily.UNKNOWN),
+                JdkUtil.EventType.GC_INFO + " not identified.");
+    }
+
+    @Test
     void testPacerForIdle() {
         String logLine = "[2019-02-05T14:47:31.091-0200][3ms] Pacer for Idle. Initial: 26M, Alloc Tax Rate: 1.0x";
         assertTrue(UnifiedHeaderEvent.match(logLine),
@@ -1229,6 +1253,18 @@ class TestUnifiedHeaderEvent {
     void testShenandoahHeuristics() {
         UnifiedHeaderEvent priorLogEvent = new UnifiedHeaderEvent("");
         String logLine = "[2023-02-22T12:31:30.330+0000][2243][gc,init] Shenandoah heuristics: Adaptive";
+        assertEquals(JdkUtil.EventType.UNIFIED_HEADER,
+                JdkUtil.identifyEventType(logLine, priorLogEvent, CollectorFamily.UNKNOWN),
+                JdkUtil.EventType.UNIFIED_HEADER + " not identified.");
+        assertNotEquals(JdkUtil.EventType.GC_INFO,
+                JdkUtil.identifyEventType(logLine, priorLogEvent, CollectorFamily.UNKNOWN),
+                JdkUtil.EventType.GC_INFO + " not identified.");
+    }
+
+    @Test
+    void testSoftMaxHeapSize() {
+        UnifiedHeaderEvent priorLogEvent = new UnifiedHeaderEvent("");
+        String logLine = "[0.004s][info][gc,init] Soft Max Heap Size: 96M";
         assertEquals(JdkUtil.EventType.UNIFIED_HEADER,
                 JdkUtil.identifyEventType(logLine, priorLogEvent, CollectorFamily.UNKNOWN),
                 JdkUtil.EventType.UNIFIED_HEADER + " not identified.");
@@ -1547,6 +1583,18 @@ class TestUnifiedHeaderEvent {
         UnifiedHeaderEvent priorLogEvent = new UnifiedHeaderEvent("");
         String logLine = "[0.005s] The system limit on number of memory mappings per process might be too low for the "
                 + "given";
+        assertEquals(JdkUtil.EventType.UNIFIED_HEADER,
+                JdkUtil.identifyEventType(logLine, priorLogEvent, CollectorFamily.UNKNOWN),
+                JdkUtil.EventType.UNIFIED_HEADER + " not identified.");
+        assertNotEquals(JdkUtil.EventType.GC_INFO,
+                JdkUtil.identifyEventType(logLine, priorLogEvent, CollectorFamily.UNKNOWN),
+                JdkUtil.EventType.GC_INFO + " not identified.");
+    }
+
+    @Test
+    void testYoungHeuristics() {
+        UnifiedHeaderEvent priorLogEvent = new UnifiedHeaderEvent("");
+        String logLine = "[0.004s][info][gc,init] Young Heuristics: Adaptive";
         assertEquals(JdkUtil.EventType.UNIFIED_HEADER,
                 JdkUtil.identifyEventType(logLine, priorLogEvent, CollectorFamily.UNKNOWN),
                 JdkUtil.EventType.UNIFIED_HEADER + " not identified.");

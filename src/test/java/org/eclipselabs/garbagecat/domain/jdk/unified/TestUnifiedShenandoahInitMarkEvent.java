@@ -90,4 +90,14 @@ class TestUnifiedShenandoahInitMarkEvent {
         assertTrue(UnifiedShenandoahInitMarkEvent.match(logLine),
                 "Log line not recognized as " + JdkUtil.EventType.UNIFIED_SHENANDOAH_INIT_MARK.toString() + ".");
     }
+
+    @Test
+    void testYoung() {
+        String logLine = "[0.157s][info][gc,start    ] GC(0) Pause Init Mark (Young) 0.028ms";
+        assertTrue(UnifiedShenandoahInitMarkEvent.match(logLine),
+                "Log line not recognized as " + JdkUtil.EventType.UNIFIED_SHENANDOAH_INIT_MARK.toString() + ".");
+        UnifiedShenandoahInitMarkEvent event = new UnifiedShenandoahInitMarkEvent(logLine);
+        assertEquals(157 - 0, event.getTimestamp(), "Time stamp not parsed correctly.");
+        assertEquals(28, event.getDurationMicros(), "Duration not parsed correctly.");
+    }
 }

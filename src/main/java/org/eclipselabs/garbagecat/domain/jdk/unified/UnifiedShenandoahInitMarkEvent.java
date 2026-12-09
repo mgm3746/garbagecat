@@ -83,9 +83,9 @@ public class UnifiedShenandoahInitMarkEvent extends ShenandoahCollector
      * Regular expressions defining the logging.
      */
     private static final String _REGEX = "^" + UnifiedRegEx.DECORATOR
-            + " Pause Init Mark( (\\(process weakrefs\\)|\\(process weakrefs\\) \\(unload classes\\)|"
-            + "\\(unload classes\\)|\\(update refs\\)|\\(update refs\\) \\(process weakrefs\\)))? "
-            + JdkRegEx.DURATION_MS + "[ ]*$";
+            + " Pause Init Mark( (\\(Young\\)|\\(process weakrefs\\)|"
+            + "\\(process weakrefs\\) \\(unload classes\\)|\\(unload classes\\)|\\(update refs\\)|"
+            + "\\(update refs\\) \\(process weakrefs\\)))? " + JdkRegEx.DURATION_MS + "[ ]*$";
     private static final Pattern PATTERN = Pattern.compile(_REGEX);
 
     /**

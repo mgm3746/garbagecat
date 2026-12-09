@@ -955,6 +955,30 @@ class TestUnifiedPreprocessAction {
     }
 
     @Test
+    void testConcurrentResetYoung() {
+        String logLine = "[0.157s][info][gc,start    ] GC(0) Concurrent reset (Young)";
+        Set<String> context = new HashSet<String>();
+        assertTrue(UnifiedPreprocessAction.match(logLine, null),
+                "Log line not recognized as " + PreprocessActionType.UNIFIED.toString() + ".");
+        List<String> entangledLogLines = new ArrayList<String>();
+        UnifiedPreprocessAction event = new UnifiedPreprocessAction(null, logLine, null, entangledLogLines, context,
+                null);
+        assertNull(event.getLogEntry(), "Log line not parsed correctly.");
+    }
+
+    @Test
+    void testConcurrentResetYoungWithDuration() {
+        String logLine = "[0.157s][info][gc          ] GC(0) Concurrent reset (Young) 0.160ms";
+        Set<String> context = new HashSet<String>();
+        assertTrue(UnifiedPreprocessAction.match(logLine, null),
+                "Log line not recognized as " + PreprocessActionType.UNIFIED.toString() + ".");
+        List<String> entangledLogLines = new ArrayList<String>();
+        UnifiedPreprocessAction event = new UnifiedPreprocessAction(null, logLine, null, entangledLogLines, context,
+                null);
+        assertEquals(logLine, event.getLogEntry(), "Log line not parsed correctly.");
+    }
+
+    @Test
     void testConcurrentScanRootRegions() {
         String logLine = "[2021-03-13T03:37:44.312+0530][79857380ms] GC(8652) Concurrent Scan Root Regions";
         assertTrue(UnifiedPreprocessAction.match(logLine, null),
@@ -6265,6 +6289,31 @@ class TestUnifiedPreprocessAction {
     }
 
     @Test
+    void testShenandoahPauseInitMarkYoungStart() {
+        String logLine = "[0.157s][info][gc,start    ] GC(0) Pause Init Mark (Young)";
+        Set<String> context = new HashSet<String>();
+        assertTrue(UnifiedPreprocessAction.match(logLine, null),
+                "Log line not recognized as " + PreprocessActionType.UNIFIED.toString() + ".");
+        List<String> entangledLogLines = new ArrayList<String>();
+        UnifiedPreprocessAction event = new UnifiedPreprocessAction(null, logLine, null, entangledLogLines, context,
+                null);
+        assertEquals(logLine, event.getLogEntry(), "Log line not parsed correctly.");
+    }
+
+    @Test
+    void testShenandoahPauseInitMarkYoungWithTime() {
+        String logLine = "[0.157s][info][gc          ] GC(0) Pause Init Mark (Young) 0.028ms";
+        assertTrue(UnifiedPreprocessAction.match(logLine, null),
+                "Log line not recognized as " + PreprocessActionType.UNIFIED.toString() + ".");
+        Set<String> context = new HashSet<String>();
+        context.add(UnifiedLogging.Tag.GC_START.toString());
+        List<String> entangledLogLines = new ArrayList<String>();
+        UnifiedPreprocessAction event = new UnifiedPreprocessAction(null, logLine, null, entangledLogLines, context,
+                null);
+        assertEquals(" 0.028ms", event.getLogEntry(), "Log line not parsed correctly.");
+    }
+
+    @Test
     void testShenandoahPauseInitUpdateRefs() throws IOException {
         File testFile = TestUtil.getFile("dataset254.txt");
         GcManager gcManager = new GcManager();
@@ -6876,6 +6925,18 @@ class TestUnifiedPreprocessAction {
     }
 
     @Test
+    void testStartGcCycleYoung() {
+        String logLine = "[0.157s][info][gc,ergo     ] GC(0) Start GC cycle (Young)";
+        Set<String> context = new HashSet<String>();
+        assertTrue(UnifiedPreprocessAction.match(logLine, null),
+                "Log line not recognized as " + PreprocessActionType.UNIFIED.toString() + ".");
+        List<String> entangledLogLines = new ArrayList<String>();
+        UnifiedPreprocessAction event = new UnifiedPreprocessAction(null, logLine, null, entangledLogLines, context,
+                null);
+        assertNull(event.getLogEntry(), "Log line not parsed correctly.");
+    }
+
+    @Test
     void testStringDeduplication() throws IOException {
         File testFile = TestUtil.getFile("dataset292.txt");
         GcManager gcManager = new GcManager();
@@ -7052,6 +7113,14 @@ class TestUnifiedPreprocessAction {
         UnifiedPreprocessAction event = new UnifiedPreprocessAction(null, logLine, null, entangledLogLines, context,
                 null);
         assertNull(event.getLogEntry(), "Log line not parsed correctly.");
+    }
+
+    @Test
+    void testTriggerYoung() {
+        String logLine = "[0.157s][info][gc          ] Trigger (Young): Learning 1 of 5. Free (68608K) is below "
+                + "initial threshold (68812K)";
+        assertTrue(UnifiedPreprocessAction.match(logLine, null),
+                "Log line not recognized as " + JdkUtil.PreprocessActionType.UNIFIED.toString() + ".");
     }
 
     @Test
@@ -7240,6 +7309,18 @@ class TestUnifiedPreprocessAction {
         String logLine = "[0.003s][info][gc] Using Parallel";
         assertFalse(UnifiedPreprocessAction.match(logLine, null),
                 "Log line incorrectly recognized as " + JdkUtil.PreprocessActionType.UNIFIED.toString() + ".");
+    }
+
+    @Test
+    void testUsingWorkersForConcurrentResetYoung() {
+        String logLine = "[0.157s][info][gc,task     ] GC(0) Using 3 of 6 workers for Concurrent reset (Young)";
+        Set<String> context = new HashSet<String>();
+        assertTrue(UnifiedPreprocessAction.match(logLine, null),
+                "Log line not recognized as " + PreprocessActionType.UNIFIED.toString() + ".");
+        List<String> entangledLogLines = new ArrayList<String>();
+        UnifiedPreprocessAction event = new UnifiedPreprocessAction(null, logLine, null, entangledLogLines, context,
+                null);
+        assertNull(event.getLogEntry(), "Log line not parsed correctly.");
     }
 
     @Test
