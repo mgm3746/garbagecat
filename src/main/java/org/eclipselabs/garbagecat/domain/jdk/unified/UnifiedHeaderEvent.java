@@ -211,15 +211,16 @@ public class UnifiedHeaderEvent implements LogEvent, UnifiedLogging {
             + "Heap Backing Filesystem|Heap Backing File|Heap [Rr]egion (Count|[Ss]ize)|Heuristics|"
             + "Heuristics ergonomically sets |Humongous [oO]bject [tT]hreshold|Initialize mark stack|"
             + "Initial Refinement Zones|Initialize Shenandoah heap|Initializing The Z Garbage Collector|"
-            + "java_class_path \\(initial\\)|java_command|Klass ID Range|Klass Range|Large Page Support|Launcher Type|"
-            + "least \\d{1,} mappings|limit could lead to|Mark (closed|open) archive regions in map|Max TLAB size|"
-            + "Medium Page Size|Mode|Min heap equals to max heap, disabling ShenandoahUncommit|Minimum heap|"
-            + "max Java heap size|Narrow klass base|Narrow klass pointer bits|NUMA Nodes|NUMA Support|Old Heuristics|"
+            + "\\-X[a-zA-Z:+\\-]{1,}c is deprecated\\.|java_class_path \\(initial\\)|java_command|Klass ID Range|"
+            + "Klass Range|Large Page Support|Launcher Type|least \\d{1,} mappings|limit could lead to|"
+            + "Mark (closed|open) archive regions in map|Max TLAB size|Medium Page Size|Mode|"
+            + "Min heap equals to max heap, disabling ShenandoahUncommit|Minimum heap|max Java heap size|"
+            + "Narrow klass base|Narrow klass pointer bits|NUMA Nodes|NUMA Support|Old Heuristics|.+ override .+|"
             + "Pacer for Idle|Page Size Medium|ParallelGCThreads|Parallel Workers|Periodic GC|Pre-touch|"
             + "Protection zone|Reference processing|Regions|Reserved Space Size|Reserved Space Type|Runtime Workers|"
-            + "Safepointing mechanism|Shenandoah GC mode|Shenandoah heuristics|Soft Max Heap Size|String Deduplication|"
-            + "Target occupancy update|The system limit|TLAB Size Max|Uncommit( Delay)?|UseCompressedClassPointers|"
-            + "Using legacy single-generation mode|VM Arguments|Young Heuristics)(:)?.*$";
+            + "Safepointing mechanism|Shenandoah GC mode|Shenandoah heuristics|Soft Max Heap Size|"
+            + "String Deduplication|Target occupancy update|The system limit|TLAB Size Max|Uncommit( Delay)?|"
+            + "UseCompressedClassPointers|Using legacy single-generation mode|VM Arguments|Young Heuristics)(:)?.*$";
 
     private static Pattern PATTERN = Pattern.compile(_REGEX);
 

@@ -974,7 +974,7 @@ class TestUnifiedHeaderEvent {
                 JdkUtil.identifyEventType(logLine, priorLogEvent, CollectorFamily.UNKNOWN),
                 JdkUtil.EventType.GC_INFO + " not identified.");
     }
-
+    
     @Test
     void testOldHeuristics() {
         UnifiedHeaderEvent priorLogEvent = new UnifiedHeaderEvent("");
@@ -987,6 +987,31 @@ class TestUnifiedHeaderEvent {
                 JdkUtil.EventType.GC_INFO + " not identified.");
     }
 
+    @Test
+    void testOptionDeprecated() {
+        UnifiedHeaderEvent priorLogEvent = new UnifiedHeaderEvent("");
+        String logLine = "[1ms] -Xloggc is deprecated. Will use -Xlog:gc:gc.log instead.";
+        assertEquals(JdkUtil.EventType.UNIFIED_HEADER,
+                JdkUtil.identifyEventType(logLine, priorLogEvent, CollectorFamily.UNKNOWN),
+                JdkUtil.EventType.UNIFIED_HEADER + " not identified.");
+        assertNotEquals(JdkUtil.EventType.GC_INFO,
+                JdkUtil.identifyEventType(logLine, priorLogEvent, CollectorFamily.UNKNOWN),
+                JdkUtil.EventType.GC_INFO + " not identified.");
+    }
+
+    @Test
+    void testOverride() {
+        UnifiedHeaderEvent priorLogEvent = new UnifiedHeaderEvent("");
+        String logLine = "[50ms] -XX:NewSize and -XX:MaxNewSize override -XX:NewRatio";
+        assertEquals(JdkUtil.EventType.UNIFIED_HEADER,
+                JdkUtil.identifyEventType(logLine, priorLogEvent, CollectorFamily.UNKNOWN),
+                JdkUtil.EventType.UNIFIED_HEADER + " not identified.");
+        assertNotEquals(JdkUtil.EventType.GC_INFO,
+                JdkUtil.identifyEventType(logLine, priorLogEvent, CollectorFamily.UNKNOWN),
+                JdkUtil.EventType.GC_INFO + " not identified.");
+    }
+
+    
     @Test
     void testPacerForIdle() {
         String logLine = "[2019-02-05T14:47:31.091-0200][3ms] Pacer for Idle. Initial: 26M, Alloc Tax Rate: 1.0x";
